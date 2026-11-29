@@ -2,6 +2,6 @@ package com.example.stripe_provider_service.service.interfaces;
 
 import com.example.stripe_provider_service.dto.PaymentReqDto;
 
-public interface Stripe {
+public interface CheckoutSession {
     String createPayment(PaymentReqDto paymentReqDto);
 }
