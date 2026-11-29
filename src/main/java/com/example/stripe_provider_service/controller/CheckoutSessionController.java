@@ -10,7 +10,7 @@ import com.example.stripe_provider_service.service.implement.CheckoutSessionServ
 
 import lombok.RequiredArgsConstructor;
 
-@RestController()
+@RestController
 @RequestMapping("/v1/checkout/sessions")
 @RequiredArgsConstructor 
 public class CheckoutSessionController {
