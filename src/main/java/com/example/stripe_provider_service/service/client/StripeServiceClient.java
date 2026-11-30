@@ -2,8 +2,8 @@ package com.example.stripe_provider_service.service.client;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 
 import com.example.stripe_provider_service.dto.HttpRequest;
 
@@ -19,7 +19,7 @@ public class StripeServiceClient {
     @Value("${stripe.api.key:}")
     private String stripeApiKey;
 
-    public String createPayment(HttpRequest httpRequest) {
+    public ResponseEntity<String> createPayment(HttpRequest httpRequest) {
         log.info("Creating Stripe payment");
 
         HttpHeaders headers = new HttpHeaders();
@@ -29,7 +29,7 @@ public class StripeServiceClient {
         headers.setBearerAuth(stripeApiKey);
         httpRequest.setHeaders(headers);
 
-        String response = httpServiceClient.createPayment(httpRequest).getBody();
+        ResponseEntity<String> response = httpServiceClient.createPayment(httpRequest);
         log.info("Stripe payment created successfully");
         return response;
     }
