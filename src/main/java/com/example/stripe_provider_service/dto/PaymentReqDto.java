@@ -20,7 +20,7 @@ public class PaymentReqDto {
 @ToString
 public static class LineItems {
     private String price;
-    private int quantity;
+    private Integer quantity;
     private String productName;
     private String amount;
 }

@@ -11,7 +11,8 @@ public enum ErrorCodeEnum {
     INVALID_JSON_FORMAT("30004", "Invalid JSON format"),
     HMAC_GENERATION_FAILED("30005", "Unable to generate HMAC-SHA256 signature"),
     INVALID_STRIPE_RESPONSE("30006", "Stripe returned an invalid checkout session response"),
-    STRIPE_API_ERROR("30007", "Error occurred while calling Stripe API");
+    STRIPE_API_ERROR("30007", "Error occurred while calling Stripe API"),
+    STRIPE_PROVIDER_ERROR("30008", "An error occurred while processing the Stripe provider request");
     private final String errorCode;
     private final String errorMessage;
 

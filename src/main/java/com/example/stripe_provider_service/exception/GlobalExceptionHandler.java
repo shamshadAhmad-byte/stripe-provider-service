@@ -5,30 +5,33 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.example.stripe_provider_service.constant.ErrorCodeEnum;
+import tools.jackson.databind.JsonNode;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(StripeApiException.class)
+    public ResponseEntity<ErrorResponse> handleStripeApi(StripeApiException exception) {
+        HttpStatus status = HttpStatus.valueOf(exception.getStatusCode());
+        return ResponseEntity.status(status).body(new ErrorResponse(exception.getErrorCode(), exception.getResponseBody()));
+    }
 
     @ExceptionHandler(ValidationException.class)
     public ResponseEntity<ErrorResponse> handleValidation(ValidationException exception) {
         HttpStatus status = HttpStatus.valueOf(exception.getStatusCode());
         return ResponseEntity.status(status)
-                .body(new ErrorResponse(exception.getErrorCode(), exception.getMessage(), status.value()));
+                .body(new ErrorResponse(exception.getErrorCode(), exception.getMessage()));
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ErrorResponse> handleIllegalArgument(IllegalArgumentException exception) {
-        ErrorCodeEnum error = ErrorCodeEnum.INVALID_REQUEST;
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(new ErrorResponse(error.getErrorCode(), error.getErrorMessage(), HttpStatus.BAD_REQUEST.value()));
+    @ExceptionHandler(StripeProviderException.class)
+    public ResponseEntity<ErrorResponse> handleStripeProvider(StripeProviderException exception) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(new ErrorResponse("30005", exception.getErrorMessage()));
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleException(Exception exception) {
-        ErrorCodeEnum error = ErrorCodeEnum.INTERNAL_SERVER_ERROR;
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(new ErrorResponse(error.getErrorCode(), error.getErrorMessage(),
-                        HttpStatus.INTERNAL_SERVER_ERROR.value()));
+                .body(new ErrorResponse("30007", exception.getMessage()));
     }
 }

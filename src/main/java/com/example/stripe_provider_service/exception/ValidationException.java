@@ -13,13 +13,4 @@ public class ValidationException extends RuntimeException {
         this.errorCode = errorCode;
         this.statusCode = statusCode;
     }
-
-
-    public String getErrorCode() {
-        return errorCode;
-    }
-
-    public int getStatusCode() {
-        return statusCode;
-    }
 }
