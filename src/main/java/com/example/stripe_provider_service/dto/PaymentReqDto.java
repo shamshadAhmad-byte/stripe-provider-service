@@ -2,25 +2,29 @@ package com.example.stripe_provider_service.dto;
 
 import java.util.List;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.ToString;
-@Getter 
-@Setter 
+
+@Data 
 @ToString
 public class PaymentReqDto {
     private String mode;
     private String successUrl;
-    private List<LineItemRequest> lineItems;
+    private List<LineItems> lineItems;
 
-}
-
-@Getter 
-@Setter 
+@Data
+    @NoArgsConstructor
+    @AllArgsConstructor
 @ToString
-class LineItemRequest {
+public static class LineItems {
     private String price;
-    private int quantity;
+    private Integer quantity;
     private String productName;
     private String amount;
 }
+
+}
+
+
