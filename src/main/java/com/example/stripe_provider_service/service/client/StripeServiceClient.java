@@ -16,7 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 public class StripeServiceClient {
     private final HttpServiceClient httpServiceClient;
 
-    @Value("${stripe.api.key:}")
+    @Value("${stripe.api.key}")
     private String stripeApiKey;
 
     public ResponseEntity<String> createPayment(HttpRequest httpRequest) {
