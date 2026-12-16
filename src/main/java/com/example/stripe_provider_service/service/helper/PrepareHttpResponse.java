@@ -11,7 +11,6 @@ import com.example.stripe_provider_service.utils.JsonUtil;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import tools.jackson.databind.JsonNode;
 
 @Slf4j
 @Service
